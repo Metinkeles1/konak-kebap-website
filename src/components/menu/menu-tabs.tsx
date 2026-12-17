@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Flame } from 'lucide-react';
 import { visibleMenuData } from '@/lib/menu';
 import type { CategoryName } from '@/types/menu';
@@ -23,17 +23,14 @@ const hashToCategory: Record<string, CategoryName> = {
   icecekler: 'İçecekler',
 };
 
-function getInitialCategory(): CategoryName {
-  if (typeof window === 'undefined') return categories[0];
-  const hash = window.location.hash.slice(1).toLowerCase();
-  const c = hashToCategory[hash];
-  return c && categories.includes(c) ? c : categories[0];
-}
-
 export function MenuTabs() {
-  const [active, setActive] = useState<CategoryName>(getInitialCategory);
+  const [active, setActive] = useState<CategoryName>(categories[0]);
 
-  const items = visibleMenuData[active] ?? [];
+  // URL hash'ten (#kebaplar) kategori seçimi; hydration uyumsuzluğu olmasın diye mount sonrası.
+  useEffect(() => {
+    const c = hashToCategory[window.location.hash.slice(1).toLowerCase()];
+    if (c && categories.includes(c)) setActive(c);
+  }, []);
 
   return (
     <div>
@@ -57,10 +54,12 @@ export function MenuTabs() {
         </nav>
       </div>
 
-        <div key={active} className="animate-fade-in">
-          <h2 className="font-display text-3xl md:text-4xl text-gold mb-8">{active}</h2>
+      {/* Tüm kategoriler HTML'de: pasif olanlar gizli ama linkleri Google'ca taranabilir. */}
+      {categories.map((cat) => (
+        <div key={cat} hidden={cat !== active} className={cat === active ? 'animate-fade-in' : undefined}>
+          <h2 className="font-display text-3xl md:text-4xl text-gold mb-8">{cat}</h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {items.map((item, i) => (
+            {(visibleMenuData[cat] ?? []).map((item, i) => (
               <BlurFade key={item.slug} delay={0.04 * (i % 4)} inView className="h-full">
               <Link
                 href={`/menu/${item.slug}`}
@@ -72,7 +71,7 @@ export function MenuTabs() {
                       src={item.image}
                       alt={`${item.name} - Sancaktepe`}
                       fill
-                      priority={i < 2}
+                      priority={cat === categories[0] && i < 2}
                       sizes="(max-width: 640px) 240px, 280px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -113,6 +112,7 @@ export function MenuTabs() {
             ))}
           </div>
         </div>
+      ))}
     </div>
   );
 }

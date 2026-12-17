@@ -3,6 +3,12 @@ import createMDX from '@next/mdx';
 
 const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
+  async redirects() {
+    return [
+      // Alan adındaki eski siteden kalan adres (Search Console'da 404)
+      { source: '/index.html', destination: '/', permanent: true },
+    ];
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

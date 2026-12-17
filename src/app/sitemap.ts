@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/site';
-import { getAllMenuItems } from '@/lib/menu';
+import { getAllMenuItems, isMenuItemIndexable } from '@/lib/menu';
 import { getAllBlogPosts } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ['', '/menu', '/hakkimizda', '/galeri', '/iletisim', '/rezervasyon', '/paket-servis', '/blog'];
-  const menuItems = getAllMenuItems();
+  const menuItems = getAllMenuItems().filter(isMenuItemIndexable);
   const blogPosts = getAllBlogPosts();
   const now = new Date();
 

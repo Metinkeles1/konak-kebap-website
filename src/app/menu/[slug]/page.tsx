@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/shared/json-ld';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { siteConfig } from '@/lib/site';
-import { getAllMenuItems, getMenuItemBySlug, visibleMenuData } from '@/lib/menu';
+import { getAllMenuItems, getMenuItemBySlug, isMenuItemIndexable, visibleMenuData } from '@/lib/menu';
 import { getMenuItemSchema, getBreadcrumbSchema } from '@/lib/schema';
 import { cn } from '@/lib/utils';
 import type { CategoryName } from '@/types/menu';
@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: {
       canonical: `/menu/${item.slug}`,
     },
+    ...(!isMenuItemIndexable(item) && { robots: { index: false, follow: true } }),
     openGraph: {
       title: `${item.name} | ${siteConfig.shortName}`,
       description: item.desc,

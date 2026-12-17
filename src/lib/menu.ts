@@ -152,6 +152,15 @@ export function getAllMenuItems(): Array<MenuItem & { category: string }> {
   );
 }
 
+// Arama motorunda tek başına değeri olmayan ürün sayfaları (ör. "Su", "Kola 1 Lt").
+// Sayfa açık kalır ama noindex alır ve sitemap'e girmez; tarama bütçesi önemli sayfalara kalsın.
+const NON_INDEXABLE_CATEGORIES = new Set(['İçecekler']);
+const NON_INDEXABLE_SLUGS = new Set(['yumurta']);
+
+export function isMenuItemIndexable(item: { slug: string; category: string }) {
+  return !NON_INDEXABLE_CATEGORIES.has(item.category) && !NON_INDEXABLE_SLUGS.has(item.slug);
+}
+
 export function getMenuItemBySlug(slug: string) {
   return getAllMenuItems().find((item) => item.slug === slug);
 }
