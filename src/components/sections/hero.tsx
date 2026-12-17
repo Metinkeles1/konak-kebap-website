@@ -22,7 +22,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/85 to-bg/20" />
 
         <div className="relative z-10 w-full px-4 pb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface/80 backdrop-blur-sm border border-border rounded-full text-xs text-muted-foreground mb-5 animate-fade-up">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface/95 border border-border rounded-full text-xs text-muted-foreground mb-5 animate-fade-up">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#2D7D5A] opacity-75 animate-ping" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2D7D5A]" />
@@ -90,7 +90,7 @@ export function Hero() {
               rel="noopener noreferrer"
               className={cn(
                 buttonVariants({ size: 'lg', variant: 'outline' }),
-                'border border-foreground/20 text-foreground bg-bg/60 backdrop-blur-sm hover:bg-foreground hover:text-bg px-7 py-6 text-base font-semibold gap-2'
+                'border border-foreground/20 text-foreground bg-bg/90 hover:bg-foreground hover:text-bg px-7 py-6 text-base font-semibold gap-2'
               )}
             >
               <MessageCircle className="w-4 h-4" />
