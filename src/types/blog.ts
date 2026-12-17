@@ -6,6 +6,8 @@ export interface BlogFaq {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Google'da görünen kısa başlık (<title>). Yoksa title kullanılır. ~45 karakteri geçmesin. */
+  seoTitle?: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;
@@ -18,6 +20,8 @@ export interface BlogPost {
 
 export interface BlogFrontmatter {
   title: string;
+  /** Google'da görünen kısa başlık (<title>). Yoksa title kullanılır. ~45 karakteri geçmesin. */
+  seoTitle?: string;
   description: string;
   publishedAt: string;
   updatedAt?: string;

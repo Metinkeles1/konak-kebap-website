@@ -32,13 +32,14 @@ export default async function Image() {
             marginBottom: 16,
           }}
         >
-          ··· Sancaktepe Yenidoğan ···
+          ··· Sancaktepe ···
         </div>
-        <div style={{ fontSize: 64, fontStyle: 'italic', color: '#FAF7F2', lineHeight: 1 }}>
-          Efendi Usta
-        </div>
-        <div style={{ fontSize: 96, color: '#C04A26', fontWeight: 700, lineHeight: 1, marginTop: 8 }}>
+        {/* Tabeladaki gibi: büyük "Konak Kebap", altında küçük "Efendi Usta" */}
+        <div style={{ fontSize: 96, color: '#C04A26', fontWeight: 700, lineHeight: 1 }}>
           Konak Kebap
+        </div>
+        <div style={{ fontSize: 64, fontStyle: 'italic', color: '#FAF7F2', lineHeight: 1, marginTop: 12 }}>
+          Efendi Usta
         </div>
         <div style={{ fontSize: 24, color: '#6B5A48', marginTop: 32, textAlign: 'center' }}>
           Sancaktepe&apos;nin en lezzetli kebap adresi

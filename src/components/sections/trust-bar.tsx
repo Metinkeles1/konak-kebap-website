@@ -16,7 +16,7 @@ export function TrustBar() {
     },
     { icon: <Clock className="w-3.5 h-3.5 text-gold" />, label: 'Her gün açık' },
     { icon: <UtensilsCrossed className="w-3.5 h-3.5 text-gold" />, label: `${menuItemCountRounded}+ çeşit menü` },
-    { icon: <MapPin className="w-3.5 h-3.5 text-gold" />, label: 'Sancaktepe Yenidoğan', hideMobile: true },
+    { icon: <MapPin className="w-3.5 h-3.5 text-gold" />, label: 'Sancaktepe · Safa Mah.', hideMobile: true },
     { icon: <Users className="w-3.5 h-3.5 text-gold" />, label: 'Aile salonu', hideMobile: true },
     { icon: <Truck className="w-3.5 h-3.5 text-gold" />, label: 'Paket servis', hideMobile: true },
     {

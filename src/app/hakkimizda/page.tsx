@@ -5,11 +5,12 @@ import { SectionTitle } from '@/components/shared/section-title';
 import { StatsBar } from '@/components/sections/stats-bar';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { menuItemCountRounded } from '@/lib/menu';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Hakkımızda — Sancaktepe Yenidoğan',
   description:
-    "Sancaktepe Yenidoğan'da taze malzeme, usta elleri ve uygun fiyatla hizmet veren Efendi Usta Konak Kebap hakkında bilgi alın.",
+    `Sancaktepe'de taze malzeme, usta elleri ve uygun fiyatla hizmet veren ${siteConfig.name} hakkında bilgi alın.`,
   alternates: { canonical: '/hakkimizda' },
 };
 
@@ -59,7 +60,7 @@ export default function HakkimizdaPage() {
           <BlurFade inView>
             <div className="prose-invert">
               <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-                Efendi Usta Konak Kebap, Sancaktepe Yenidoğan&apos;ın kalbinde, Sancaktar Caddesi
+                {siteConfig.name}, Sancaktepe Safa Mahallesi&apos;nde, Yenidoğan sınırındaki Sancaktar Caddesi
                 üzerinde hizmet veren bir aile işletmesidir. Kuruluşumuzdan bu yana,{' '}
                 <strong className="text-gold">geleneksel Türk mutfağının</strong> en güzel
                 örneklerini, modern bir sunum anlayışıyla misafirlerimize sunmayı amaçlıyoruz.

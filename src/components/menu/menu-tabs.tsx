@@ -13,11 +13,12 @@ import { cn } from '@/lib/utils';
 const categories = Object.keys(visibleMenuData) as CategoryName[];
 
 const hashToCategory: Record<string, CategoryName> = {
-  corbalar: 'Çorbalar',
+  corbalar: 'Çorba & Salata',
   kebaplar: 'Kebaplar',
   durumler: 'Dürümler',
   lahmacun: 'Lahmacun',
   pideler: 'Pideler',
+  pizzalar: 'Pizzalar',
   'kilo-isi': 'Kilo İşi',
   tatlilar: 'Tatlılar',
   icecekler: 'İçecekler',

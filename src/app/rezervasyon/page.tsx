@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Rezervasyon — Masa Ayırt',
-  description: `Efendi Usta Konak Kebap'ta masa ayırtmak için formu doldurun veya ${siteConfig.phoneDisplay}'ü arayın.`,
+  description: `${siteConfig.name} rezervasyon: masa ayırtmak için formu doldurun veya ${siteConfig.phoneDisplay} numarasını arayın.`,
   alternates: { canonical: '/rezervasyon' },
 };
 

@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { SectionTitle } from '@/components/shared/section-title';
 import { GalleryGrid } from '@/components/gallery/gallery-grid';
+import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Galeri — Yemek Fotoğrafları',
-  description: 'Sancaktepe Yenidoğan Efendi Usta Konak Kebap yemek, mekan ve etkinlik fotoğrafları.',
+  description: `Sancaktepe ${siteConfig.name} yemek, mekan ve etkinlik fotoğrafları.`,
   alternates: { canonical: '/galeri' },
 };
 

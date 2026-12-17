@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export const metadata: Metadata = {
   title: 'Dijital Menü',
   description:
-    'Masanızdan tarayın: Konak Kebap Efendi Usta güncel menü ve fiyat listesi.',
+    `Masanızdan tarayın: ${siteConfig.name} güncel menü ve fiyat listesi.`,
   // QR menü masa içi kullanım içindir; arama sonuçlarında /menu görünmeli.
   robots: { index: false, follow: false },
   alternates: { canonical: '/menu' },

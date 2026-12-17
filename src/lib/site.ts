@@ -1,8 +1,22 @@
+// Paket servis yapılan mahalleler (öne çıkanlar). Paket servis sayfası ve Google schema'sı buradan beslenir.
+// Sancaktepe'nin diğer mahallelerine de servis var; yeni mahalle eklemek için buraya bir satır yaz.
+const deliveryNeighborhoods = [
+  'Safa',
+  'Yenidoğan',
+  'Mevlana',
+  'Merve',
+  'Akpınar',
+  'Sarıgazi',
+  'Atatürk',
+] as const;
+
 export const siteConfig = {
+  // İşletme adı — TEK KAYNAK. Sitedeki tüm başlık, schema, footer, alt metinler buradan okur.
+  // Tabela ve Google İşletme Profili ile birebir aynı tut.
   name: 'Konak Kebap Efendi Usta',
   shortName: 'Konak Kebap',
   description:
-    "Sancaktepe Yenidoğan'ın en lezzetli kebap adresi. Konak kebap, Adana dürüm, el açması lahmacun ve pide çeşitleri.",
+    "Sancaktepe Safa Mahallesi'nde, Yenidoğan'a komşu kebap adresi. Konak kebap, Adana dürüm, el açması lahmacun ve pide çeşitleri.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://konakkebap.com').replace(/\/+$/, ''),
   ogImage: '/opengraph-image',
   // Google Places API çalışmazsa kullanılan yedek değer. Google'daki gerçek puanla birebir tut.
@@ -27,13 +41,8 @@ export const siteConfig = {
     full: 'Safa Mah., Sancaktar Cd. No:2B, 34791 Sancaktepe / İstanbul',
     coordinates: { lat: 41.013094, lng: 29.243201 },
   },
-  areaServed: [
-    'Sancaktepe',
-    'Sarıgazi',
-    'Samandıra',
-    'Sultanbeyli',
-    'Alemdağ (Çekmeköy)',
-  ],
+  deliveryNeighborhoods,
+  areaServed: ['Sancaktepe', ...deliveryNeighborhoods.map((m) => `${m} Mahallesi, Sancaktepe`)],
   paymentAccepted:
     'Nakit, Kredi Kartı, Banka Kartı, NFC mobil ödeme, Yemek Kartı (Edenred, Multinet, Sodexo, Pluxee, Setcard, Metropol)',
   mealCards: ['Edenred', 'Multinet', 'Sodexo', 'Pluxee', 'Setcard', 'Metropol'],
@@ -74,6 +83,9 @@ export const siteConfig = {
     'sancaktepe restoran',
     'sancaktepe paket servis',
     'sancaktepe yenidoğan kebap',
+    'safa mahallesi kebap',
+    'sarıgazi kebap',
+    'sancaktepe kebap paket servis',
     'sancaktepe en iyi kebap',
     'sancaktepe aile salonu',
     'aile salonu olan kebapçı sancaktepe',

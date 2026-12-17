@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils';
 
 const categories = [
   { name: 'Kebaplar', icon: UtensilsCrossed, desc: '20+ kebap çeşidi', anchor: 'kebaplar' },
-  { name: 'Dürümler', icon: Wheat, desc: '6 dürüm çeşidi', anchor: 'durumler' },
+  { name: 'Dürümler', icon: Wheat, desc: '7 dürüm çeşidi', anchor: 'durumler' },
   { name: 'Lahmacun', icon: Pizza, desc: 'El açması', anchor: 'lahmacun' },
-  { name: 'Pideler', icon: Soup, desc: '8 pide çeşidi', anchor: 'pideler' },
+  { name: 'Pideler', icon: Soup, desc: '7 pide çeşidi', anchor: 'pideler' },
 ];
 
 export function MenuCategories() {

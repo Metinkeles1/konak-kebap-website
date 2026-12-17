@@ -27,7 +27,7 @@ export function AboutSummary() {
             <div className="relative h-full rounded-2xl overflow-hidden border border-border bg-bg">
               <Image
                 src="/images/mekan/ic-mekan.jpg"
-                alt="Efendi Usta Konak Kebap iç mekan"
+                alt={`${siteConfig.name} iç mekan`}
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 60vw"

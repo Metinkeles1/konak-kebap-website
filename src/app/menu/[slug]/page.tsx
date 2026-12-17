@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/shared/json-ld';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { siteConfig } from '@/lib/site';
-import { getAllMenuItems, getMenuItemBySlug, isMenuItemIndexable, visibleMenuData } from '@/lib/menu';
+import { getAllMenuItems, getCategorySlugMap, getMenuItemBySlug, isMenuItemIndexable, visibleMenuData } from '@/lib/menu';
 import { getMenuItemSchema, getBreadcrumbSchema } from '@/lib/schema';
 import { cn } from '@/lib/utils';
 import type { CategoryName } from '@/types/menu';
@@ -72,7 +72,7 @@ export default async function MenuItemPage({ params }: PageProps) {
           getBreadcrumbSchema([
             { name: 'Ana Sayfa', url: '/' },
             { name: 'Menü', url: '/menu' },
-            { name: item.category, url: `/menu#${item.category.toLowerCase()}` },
+            { name: item.category, url: `/menu#${getCategorySlugMap()[item.category]}` },
             { name: item.name, url: `/menu/${item.slug}` },
           ]),
         ]}
@@ -83,7 +83,7 @@ export default async function MenuItemPage({ params }: PageProps) {
           <Breadcrumbs
             items={[
               { name: 'Menü', href: '/menu' },
-              { name: item.category, href: `/menu#${item.category.toLowerCase()}` },
+              { name: item.category, href: `/menu#${getCategorySlugMap()[item.category]}` },
               { name: item.name, href: `/menu/${item.slug}` },
             ]}
           />
@@ -94,7 +94,7 @@ export default async function MenuItemPage({ params }: PageProps) {
               {item.image ? (
                 <Image
                   src={item.image}
-                  alt={`${item.name} - Efendi Usta Konak Kebap Sancaktepe`}
+                  alt={`${item.name} - ${siteConfig.name} Sancaktepe`}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"

@@ -34,6 +34,7 @@ export function getBlogPostBySlug(slug: string): BlogPost | null {
   return {
     slug,
     title: fm.title,
+    seoTitle: fm.seoTitle,
     description: fm.description,
     publishedAt: fm.publishedAt,
     updatedAt: fm.updatedAt,

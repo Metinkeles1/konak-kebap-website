@@ -7,6 +7,7 @@ import { SectionTitle } from '@/components/shared/section-title';
 import { buttonVariants } from '@/components/ui/button';
 import { featuredItems, getMenuItemBySlug, menuItemCountRounded } from '@/lib/menu';
 import { cn } from '@/lib/utils';
+import { siteConfig } from '@/lib/site';
 
 export function FeaturedMenu() {
   const items = featuredItems
@@ -44,7 +45,7 @@ export function FeaturedMenu() {
                   {item.image ? (
                     <Image
                       src={item.image}
-                      alt={`${item.name} - Efendi Usta Konak Kebap`}
+                      alt={`${item.name} - ${siteConfig.name}`}
                       fill
                       priority={i < 4}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

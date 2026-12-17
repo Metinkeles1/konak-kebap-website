@@ -15,11 +15,12 @@ export interface MenuItem {
 }
 
 export type CategoryName =
-  | 'Çorbalar'
+  | 'Çorba & Salata'
   | 'Kebaplar'
   | 'Dürümler'
   | 'Lahmacun'
   | 'Pideler'
+  | 'Pizzalar'
   | 'Kilo İşi'
   | 'Tatlılar'
   | 'İçecekler';

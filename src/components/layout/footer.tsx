@@ -33,7 +33,7 @@ export function Footer() {
               <span className="font-display text-2xl text-foreground italic">Konak Kebap</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Sancaktepe Yenidoğan&apos;ın en lezzetli kebap adresi. Geleneksel lezzetlerimizi
+              Sancaktepe Safa Mahallesi&apos;nde, Yenidoğan&apos;a komşu kebap adresi. Geleneksel lezzetlerimizi
               modern bir sunumla sofranıza taşıyoruz.
             </p>
             {siteConfig.social.instagram && (
@@ -132,7 +132,7 @@ export function Footer() {
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} {siteConfig.name}. Tüm hakları saklıdır.
           </p>
-          <p className="text-xs text-muted-foreground">Sancaktepe Yenidoğan / İstanbul</p>
+          <p className="text-xs text-muted-foreground">Safa Mah., Sancaktepe / İstanbul</p>
         </div>
       </div>
     </footer>

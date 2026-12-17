@@ -12,20 +12,10 @@ import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Paket Servis — Sancaktepe Kebap Teslimat',
-  description: `Sancaktepe ve çevresine kebap, lahmacun, pide paket servis. Hızlı teslimat için ${siteConfig.phoneDisplay}.`,
+  description: `Sancaktepe geneline kebap, lahmacun, pide paket servis: ${siteConfig.deliveryNeighborhoods.slice(0, 5).join(', ')} ve diğer mahalleler. Sipariş: ${siteConfig.phoneDisplay}.`,
   alternates: { canonical: '/paket-servis' },
 };
 
-const districts = [
-  'Sancaktepe Yenidoğan',
-  'Sancaktepe Eyüp Sultan',
-  'Sancaktepe Merve',
-  'Sancaktepe Akpınar',
-  'Sancaktepe Veysel Karani',
-  'Sancaktepe Sarıgazi',
-  'Sancaktepe Atatürk',
-  'Sancaktepe Fatih',
-];
 
 export default function PaketServisPage() {
   const popular = featuredItems
@@ -97,8 +87,8 @@ export default function PaketServisPage() {
               </h2>
               <div className="h-px bg-gold/60 w-16 my-4" />
               <p className="text-base md:text-lg text-foreground/90 leading-relaxed">
-                Efendi Usta Konak Kebap olarak, Sancaktepe Yenidoğan&apos;da ve çevre
-                mahallelerde hızlı paket servis hizmeti sunuyoruz. Tüm menümüz —{' '}
+                {siteConfig.name} olarak, Safa Mahallesi&apos;ndeki restoranımızdan
+                Sancaktepe geneline hızlı paket servis hizmeti sunuyoruz. Tüm menümüz —{' '}
                 <strong className="text-gold">kebap, lahmacun, pide, dürüm, çorba ve tatlılar</strong> — paket servis
                 olarak sıcak sıcak kapınıza gelir. Siparişlerimiz özel termal kaplarla,
                 lezzetinden hiçbir şey kaybetmeden ulaşır.
@@ -111,13 +101,14 @@ export default function PaketServisPage() {
               <h2 className="font-display text-2xl md:text-3xl text-foreground">Hizmet Bölgelerimiz</h2>
               <div className="h-px bg-gold/60 w-16 my-4" />
               <p className="text-base text-foreground/90 leading-relaxed mb-4">
-                Aşağıdaki Sancaktepe mahallelerine paket servis yapıyoruz:
+                Başta aşağıdaki mahalleler olmak üzere Sancaktepe&apos;nin tüm mahallelerine paket
+                servis yapıyoruz. Adresiniz listede yoksa bizi arayın:
               </p>
               <div className="grid sm:grid-cols-2 gap-2">
-                {districts.map((d) => (
+                {siteConfig.deliveryNeighborhoods.map((d) => (
                   <div key={d} className="text-sm text-muted-foreground flex items-center gap-2">
                     <span className="w-1 h-1 rounded-full bg-gold" />
-                    {d}
+                    {d} Mahallesi
                   </div>
                 ))}
               </div>

@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { getAllMenuItems } from '@/lib/menu';
 import { cn } from '@/lib/utils';
+import { siteConfig } from '@/lib/site';
 
 interface GalleryItem {
   alt: string;
@@ -46,7 +47,7 @@ export function GalleryGrid() {
             <button
               type="button"
               onClick={() => setOpen(item)}
-              aria-label={`${item.alt} - Efendi Usta Konak Kebap Sancaktepe`}
+              aria-label={`${item.alt} - ${siteConfig.name} Sancaktepe`}
               className={cn(
                 'group relative block w-full mb-4 rounded-xl overflow-hidden border border-border hover:border-gold/40 transition-all',
                 i % 3 === 0 ? 'aspect-square' : i % 3 === 1 ? 'aspect-3/4' : 'aspect-4/5'
@@ -54,7 +55,7 @@ export function GalleryGrid() {
             >
               <Image
                 src={item.src}
-                alt={`${item.alt} - Efendi Usta Konak Kebap Sancaktepe`}
+                alt={`${item.alt} - ${siteConfig.name} Sancaktepe`}
                 fill
                 priority={i === 0}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

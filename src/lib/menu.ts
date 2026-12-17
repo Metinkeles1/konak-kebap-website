@@ -2,7 +2,7 @@ import type { MenuData, MenuItem } from '@/types/menu';
 import { productImages } from './menu-images';
 
 export const menuData: MenuData = {
-  'Çorbalar': [
+  'Çorba & Salata': [
     { slug: 'az-mercimek', name: 'Az Mercimek', price: 50, desc: 'Hafif ve lezzetli kırmızı mercimek çorbası.' },
     { slug: 'porsiyon-salata', name: 'Porsiyon Salata', price: 50, desc: 'Taze ve serinletici porsiyon salata.' },
     { slug: 'suzme-mercimek', name: 'Süzme Mercimek', price: 120, desc: 'Geleneksel süzme mercimek çorbası, limon ve tereyağlı.' },
@@ -48,7 +48,7 @@ export const menuData: MenuData = {
       price: 900,
       desc: "Efendi Usta'nın imza lezzeti — özel baharat karışımı, özel sunum.",
       longDesc:
-        "Efendi Usta Konak Kebap'ın imza yemeği. Özel olarak hazırlanan baharat karışımı, seçili et kalitesi ve restoran tarzı sunumla, Sancaktepe'de tadına ancak burada varabileceğiniz benzersiz bir kebap deneyimi.",
+        "Efendi Usta'nın imza yemeği. Özel olarak hazırlanan baharat karışımı, seçili et kalitesi ve restoran tarzı sunumla, Sancaktepe'de tadına ancak burada varabileceğiniz benzersiz bir kebap deneyimi.",
       image: '/images/menu/konak-kebap-spesiyali.webp',
       badge: 'Şef Önerisi',
       popular: true,
@@ -81,9 +81,6 @@ export const menuData: MenuData = {
     { slug: 'kasarli-lahmacun', name: 'Kaşarlı Lahmacun', price: 130, desc: 'Klasik lahmacun üzerine bol kaşar peyniri.' },
   ],
   'Pideler': [
-    { slug: 'pizza-buyuk-boy', name: 'Pizza Büyük Boy', price: 500, desc: 'Büyük boy pizza.' },
-    { slug: 'pizza-kucuk', name: 'Pizza Küçük', price: 400, desc: 'Küçük boy pizza.' },
-    { slug: 'pizza-orta', name: 'Pİzza Orta', price: 450, desc: 'Orta boy pizza.' },
     { slug: 'sebzeli-pide', name: 'Sebzeli Pide', price: 350, desc: 'Mevsim sebzeleriyle hazırlanan hafif pide.' },
     { slug: 'yumurta', name: 'Yumurta', price: 30, desc: 'Herhangi bir pideye ek yumurta.' },
     { slug: 'kusbasi-kasarli-pide', name: 'Kuşbaşı Kaşarlı Pide', price: 375, desc: 'İri kuşbaşı et ve kaşar peyniri ile dolu pide.' },
@@ -92,6 +89,11 @@ export const menuData: MenuData = {
     { slug: 'sucuklu-kasarli-pide', name: 'Sucuklu Kaşarlı Pide', price: 375, desc: 'Sucuk ve kaşar peyniri, kahvaltılık lezzet.' },
     { slug: 'kasarli-pide', name: 'Kaşarlı Pide', price: 350, desc: 'Bol eritilmiş kaşar peynirli klasik pide.' },
     { slug: 'karisik-pide', name: 'Karışık Pide', price: 375, desc: 'Kıyma, kuşbaşı ve kaşarın bir arada olduğu doyurucu pide.', image: '/images/menu/karisik-pide.webp', popular: true },
+  ],
+  'Pizzalar': [
+    { slug: 'pizza-kucuk', name: 'Pizza Küçük', price: 400, desc: 'Küçük boy pizza.' },
+    { slug: 'pizza-orta', name: 'Pizza Orta', price: 450, desc: 'Orta boy pizza.' },
+    { slug: 'pizza-buyuk-boy', name: 'Pizza Büyük Boy', price: 500, desc: 'Büyük boy pizza.' },
   ],
   'Kilo İşi': [
     { slug: 'kanat-500gr', name: 'Kanat (500gr.)', price: 450, desc: 'Toplu sipariş için 500 gr. ızgara kanat.' },
@@ -167,11 +169,12 @@ export function getMenuItemBySlug(slug: string) {
 
 export function getCategorySlugMap(): Record<string, string> {
   const map: Record<string, string> = {
-    'Çorbalar': 'corbalar',
+    'Çorba & Salata': 'corbalar',
     'Kebaplar': 'kebaplar',
     'Dürümler': 'durumler',
     'Lahmacun': 'lahmacun',
     'Pideler': 'pideler',
+    'Pizzalar': 'pizzalar',
     'Kilo İşi': 'kilo-isi',
     'Tatlılar': 'tatlilar',
     'İçecekler': 'icecekler',
