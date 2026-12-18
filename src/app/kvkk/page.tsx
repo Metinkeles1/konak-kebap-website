@@ -105,8 +105,8 @@ export default function KvkkPage() {
           <div>
             <h2 className={h2}>Veri sorumlusu</h2>
             <p>
-              6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu {siteConfig.name}{' '}
-              işletmesidir. Bu metin, hangi verilerinizi neden işlediğimizi açıklar.
+              6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu, {siteConfig.name}{' '}
+              işletmesinin sahibi {siteConfig.legalOwner}&apos;tir (şahıs işletmesi). Bu metin, hangi verilerinizi neden işlediğimizi açıklar.
             </p>
             <p className="mt-3">
               Adres: {siteConfig.address.full}

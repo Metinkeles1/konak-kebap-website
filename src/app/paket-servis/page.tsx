@@ -68,7 +68,7 @@ export default function PaketServisPage() {
               </div>
               <p className="text-xs text-muted-foreground mt-6 flex items-center gap-1.5 justify-center">
                 <Clock className="w-3.5 h-3.5 text-gold" />
-                Her gün açığız (10:00 — 01:00, hafta sonu 02:00)
+                Her gün açığız. Kapanış 01:00, pazar ve pazartesi 02:00
               </p>
             </div>
           </BlurFade>

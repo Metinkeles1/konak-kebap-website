@@ -15,6 +15,8 @@ export const siteConfig = {
   // Tabela ve Google İşletme Profili ile birebir aynı tut.
   name: 'Konak Kebap Efendi Usta',
   shortName: 'Konak Kebap',
+  // Vergi levhasındaki işletme sahibi (şahıs işletmesi). KVKK metninde veri sorumlusu olarak geçer.
+  legalOwner: 'Efendi Keleş',
   description:
     "Sancaktepe Safa Mahallesi'nde, Yenidoğan'a komşu kebap adresi. Konak kebap, Adana dürüm, el açması lahmacun ve pide çeşitleri.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://konakkebap.com').replace(/\/+$/, ''),
