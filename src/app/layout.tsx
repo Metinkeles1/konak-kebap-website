@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/footer';
 import { WhatsAppFloat } from '@/components/layout/whatsapp-float';
 import { MobileCta } from '@/components/layout/mobile-cta';
 import { JsonLd } from '@/components/shared/json-ld';
-import { ClarityScript } from '@/components/shared/clarity-script';
+import { CookieConsent } from '@/components/shared/cookie-consent';
 import { siteConfig } from '@/lib/site';
 import { getRestaurantSchema } from '@/lib/schema';
 import { getGoogleReviews } from '@/lib/google-reviews';
@@ -94,7 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <WhatsAppFloat />
         <MobileCta />
         <Toaster theme="light" />
-        <ClarityScript />
+        <CookieConsent />
         <Analytics />
         <SpeedInsights />
       </body>

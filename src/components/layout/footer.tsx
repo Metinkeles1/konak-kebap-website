@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { siteConfig } from '@/lib/site';
+import { CookiePreferencesButton } from '@/components/shared/cookie-consent';
 import { Clock, CreditCard, MapPin, Phone } from 'lucide-react';
 
 function Instagram({ className }: { className?: string }) {
@@ -132,6 +133,12 @@ export function Footer() {
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} {siteConfig.name}. Tüm hakları saklıdır.
           </p>
+          <div className="flex items-center gap-4">
+            <Link href="/kvkk" className="text-xs text-muted-foreground hover:text-gold transition-colors">
+              KVKK ve çerezler
+            </Link>
+            <CookiePreferencesButton />
+          </div>
           <p className="text-xs text-muted-foreground">Safa Mah., Sancaktepe / İstanbul</p>
         </div>
       </div>

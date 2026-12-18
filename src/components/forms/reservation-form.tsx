@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { buttonVariants } from '@/components/ui/button';
 import { siteConfig } from '@/lib/site';
+import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
 const reservationSchema = z.object({
@@ -47,6 +49,7 @@ export function ReservationForm() {
     const msg = `🍽️ REZERVASYON TALEBİ\n\n👤 İsim: ${data.name}\n📞 Telefon: ${data.phone}\n📅 Tarih: ${data.date}\n⏰ Saat: ${data.time}\n👥 Kişi: ${data.guests}${data.note ? `\n📝 Not: ${data.note}` : ''}`;
     const url = `${siteConfig.whatsapp}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank');
+    trackEvent('reservation_submit');
     toast.success('WhatsApp üzerinden rezervasyon talebiniz iletiliyor...');
   };
 
@@ -143,7 +146,10 @@ export function ReservationForm() {
         Rezervasyon Talebi Gönder
       </button>
       <p className="text-xs text-muted-foreground text-center">
-        Rezervasyon talebiniz WhatsApp üzerinden iletilecektir. Onayı kısa süre içinde size dönüş yapılacaktır.
+        Rezervasyon talebiniz WhatsApp üzerinden iletilecektir. Onayı kısa süre içinde size dönüş yapılacaktır.{' '}
+        <Link href="/kvkk" className="underline underline-offset-2 hover:text-gold">
+          KVKK aydınlatma metni
+        </Link>
       </p>
     </form>
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -10,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { buttonVariants } from '@/components/ui/button';
 import { siteConfig } from '@/lib/site';
+import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
 const contactSchema = z.object({
@@ -34,7 +36,8 @@ export function ContactForm() {
     const text = `Merhaba, ben ${data.name}.\n\n${data.message}\n\nTelefon: ${data.phone}`;
     const url = `${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
-    toast.success('WhatsApp&apos;a yönlendiriliyorsunuz...');
+    trackEvent('contact_submit');
+    toast.success("WhatsApp'a yönlendiriliyorsunuz...");
   };
 
   return (
@@ -75,7 +78,10 @@ export function ContactForm() {
         WhatsApp Üzerinden Gönder
       </button>
       <p className="text-xs text-muted-foreground text-center">
-        Formu doldurduğunuzda, WhatsApp üzerinden mesajınız iletilecektir.
+        Formu doldurduğunuzda, WhatsApp üzerinden mesajınız iletilecektir.{' '}
+        <Link href="/kvkk" className="underline underline-offset-2 hover:text-gold">
+          KVKK aydınlatma metni
+        </Link>
       </p>
     </form>
   );

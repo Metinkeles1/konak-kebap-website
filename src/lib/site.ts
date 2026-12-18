@@ -19,6 +19,8 @@ export const siteConfig = {
     "Sancaktepe Safa Mahallesi'nde, Yenidoğan'a komşu kebap adresi. Konak kebap, Adana dürüm, el açması lahmacun ve pide çeşitleri.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://konakkebap.com').replace(/\/+$/, ''),
   ogImage: '/opengraph-image',
+  // Google Analytics 4 ölçüm kimliği (gizli değil). Yerel geliştirmede ölçüm kapalı.
+  gaId: process.env.NODE_ENV === 'production' ? 'G-KM75F992CN' : '',
   // Google Places API çalışmazsa kullanılan yedek değer. Google'daki gerçek puanla birebir tut.
   rating: { value: 4.4, count: 84 },
   // Diğer platform puanları (sayfa içi sosyal kanıt; schema'ya değil). Yeni platform eklemek için buraya ekle.

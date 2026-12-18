@@ -47,6 +47,9 @@ export default function IletisimPage() {
                     <div>
                       <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Adres</p>
                       <p className="text-foreground">{siteConfig.address.full}</p>
+                      <a href={siteConfig.maps.directUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-gold hover:underline">
+                        Yol tarifi al
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
