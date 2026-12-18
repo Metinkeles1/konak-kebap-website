@@ -31,7 +31,7 @@ export const siteConfig = {
   phoneSecondaryDisplay: '0536 505 01 61',
   foundingDate: '2025-09-09',
   whatsapp: 'https://wa.me/905515322534',
-  email: 'info@efendiustakonakkebap.com',
+  email: 'efendiustakonakkebap@gmail.com',
   address: {
     street: 'Safa Mah., Sancaktar Cd. No:2B',
     district: 'Sancaktepe',
