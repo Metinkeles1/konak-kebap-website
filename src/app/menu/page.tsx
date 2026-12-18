@@ -5,12 +5,14 @@ import { OrderPlatforms } from '@/components/sections/order-platforms';
 import { SectionTitle } from '@/components/shared/section-title';
 import { JsonLd } from '@/components/shared/json-ld';
 import { getFullMenuSchema } from '@/lib/schema';
-import { menuItemCountRounded } from '@/lib/menu';
+import { getMenuItemBySlug, menuItemCountRounded } from '@/lib/menu';
+
+const price = (slug: string) => `${getMenuItemBySlug(slug)?.price} ₺`;
 
 export const metadata: Metadata = {
-  title: 'Menü — Kebap, Lahmacun, Pide Çeşitleri',
+  title: 'Menü ve Fiyatlar — Sancaktepe Kebap, Lahmacun',
   description:
-    "Konak kebap, Adana dürüm, el açması lahmacun ve pide çeşitlerimizi inceleyin. Sancaktepe'nin uygun fiyatlı kebap menüsü.",
+    `Güncel fiyatlar: lahmacun ${price('lahmacun')}, Adana dürüm ${price('adana-durum')}, Adana kebap ${price('adana-kebap')}. Tüm kebap, pide ve tatlılar. Sancaktepe'ye paket servis.`,
   alternates: {
     canonical: '/menu',
   },
@@ -28,7 +30,7 @@ export default function MenuPage() {
             <SectionTitle
               as="h1"
               kicker="Menümüz"
-              title="Lezzetin Tam Listesi"
+              title="Konak Kebap Menü ve Fiyatlar"
               description={`${menuItemCountRounded}+ çeşit ile damak çıtanıza uygun lezzetler. Kategorilere göre filtreleyin.`}
             />
           </div>

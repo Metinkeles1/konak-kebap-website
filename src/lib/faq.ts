@@ -1,7 +1,7 @@
 export const faqs = [
   {
     q: 'Paket servis hizmeti veriyor musunuz?',
-    a: 'Evet, Sancaktepe ve çevresine paket servis yapıyoruz. Sipariş için 0551 532 25 34 numaralı telefondan veya WhatsApp üzerinden bize ulaşabilirsiniz. Ayrıca Yemeksepeti, Trendyol Yemek ve Getir Yemek üzerinden de sipariş verebilirsiniz.',
+    a: 'Evet, Sancaktepe ve çevresine paket servis yapıyoruz. Sipariş için 0551 532 25 34 numaralı telefondan veya WhatsApp üzerinden bize ulaşabilirsiniz. Ayrıca Yemeksepeti, Trendyol Yemek ve Migros Yemek üzerinden de sipariş verebilirsiniz.',
   },
   {
     q: 'Rezervasyon nasıl yapabilirim?',

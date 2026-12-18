@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createMDX from '@next/mdx';
+import { siteConfig } from './src/lib/site';
 
 const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
@@ -7,6 +8,10 @@ const nextConfig: NextConfig = {
     return [
       // Alan adındaki eski siteden kalan adres (Search Console'da 404)
       { source: '/index.html', destination: '/', permanent: true },
+      // Blog yazısı, fiyat ve sipariş içeren sayfaya dönüştürüldü
+      { source: '/blog/sancaktepe-yenidogan-kebap', destination: '/yenidogan-kebap', permanent: true },
+      // Fiş, masa kartı ve mesajlarda kullanılan kısa Google yorum bağlantısı
+      { source: '/yorum', destination: siteConfig.maps.reviewUrl, permanent: false },
     ];
   },
   images: {

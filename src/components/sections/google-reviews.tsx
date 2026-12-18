@@ -55,6 +55,16 @@ export async function GoogleReviews() {
             </div>
           ))}
         </div>
+        <div className="mt-6 text-center">
+          <a
+            href={siteConfig.maps.reviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gold hover:underline"
+          >
+            Google&apos;da yorum yazın
+          </a>
+        </div>
       </div>
       <div className="mt-12 relative">
         <div className="absolute left-0 top-0 bottom-0 w-32 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />

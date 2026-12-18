@@ -75,6 +75,7 @@ export const siteConfig = {
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3010.5558494081433!2d29.243200677245856!3d41.01309361912666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cad1b6b23f5ce1%3A0xc1c4323d19eeebc0!2sKonak%20Kebap%20Efendi%20Usta!5e0!3m2!1str!2str!4v1779955907129!5m2!1str!2str',
     directUrl:
       'https://maps.google.com/?q=Konak+Kebap+Efendi+Usta+Sancaktepe',
+    reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJ4Vw_srbRyhQRwOvuGT0yxME',
   },
   keywords: [
     'sancaktepe kebap',

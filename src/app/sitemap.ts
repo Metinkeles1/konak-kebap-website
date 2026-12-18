@@ -4,7 +4,7 @@ import { getAllMenuItems, isMenuItemIndexable } from '@/lib/menu';
 import { getAllBlogPosts } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', '/menu', '/hakkimizda', '/galeri', '/iletisim', '/rezervasyon', '/paket-servis', '/blog'];
+  const routes = ['', '/menu', '/hakkimizda', '/galeri', '/iletisim', '/rezervasyon', '/paket-servis', '/sancaktepe-lahmacun', '/yenidogan-kebap', '/blog'];
   const menuItems = getAllMenuItems().filter(isMenuItemIndexable);
   const blogPosts = getAllBlogPosts();
   const now = new Date();

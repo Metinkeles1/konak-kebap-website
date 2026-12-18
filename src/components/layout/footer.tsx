@@ -59,6 +59,8 @@ export function Footer() {
               <li><Link href="/galeri" className="text-muted-foreground hover:text-gold transition-colors">Galeri</Link></li>
               <li><Link href="/blog" className="text-muted-foreground hover:text-gold transition-colors">Blog</Link></li>
               <li><Link href="/paket-servis" className="text-muted-foreground hover:text-gold transition-colors">Paket Servis</Link></li>
+              <li><Link href="/sancaktepe-lahmacun" className="text-muted-foreground hover:text-gold transition-colors">Sancaktepe Lahmacun</Link></li>
+              <li><Link href="/yenidogan-kebap" className="text-muted-foreground hover:text-gold transition-colors">Yenidoğan Kebap</Link></li>
               <li><Link href="/rezervasyon" className="text-muted-foreground hover:text-gold transition-colors">Rezervasyon</Link></li>
             </ul>
           </div>
