@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { source: '/index.html', destination: '/', permanent: true },
       // Blog yazısı, fiyat ve sipariş içeren sayfaya dönüştürüldü
       { source: '/blog/sancaktepe-yenidogan-kebap', destination: '/yenidogan-kebap', permanent: true },
+      { source: '/blog/sancaktepe-kebap-rehberi', destination: '/blog/sancaktepe-en-iyi-kebap', permanent: true },
       // Fiş, masa kartı ve mesajlarda kullanılan kısa Google yorum bağlantısı
       { source: '/yorum', destination: siteConfig.maps.reviewUrl, permanent: false },
     ];

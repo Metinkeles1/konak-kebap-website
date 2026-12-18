@@ -16,7 +16,7 @@ export const menuData: MenuData = {
       price: 450,
       desc: 'Günlük taze kıyma ile hazırlanan acılı Adana kebap.',
       longDesc:
-        "Adana yöresine özgü tariflerle, günlük taze kuzu kıyması ve özel baharat karışımıyla şiş üzerinde hazırlanan, közde pişirilen geleneksel Adana kebabı. Sancaktepe Yenidoğan'da en otantik lezzetiyle servis ediyoruz.",
+        "Adana yöresine özgü tariflerle, günlük taze kuzu kıyması ve özel baharat karışımıyla şiş üzerinde hazırlanan, közde pişirilen geleneksel Adana kebabı. Sancaktepe'deki restoranımızda ya da paket servisle.",
       ingredients: ['Kuzu kıyma', 'Özel baharat', 'Kuyruk yağı', 'Pul biber'],
       image: '/images/menu/adana-kebap.webp',
       spicy: true,
@@ -48,7 +48,7 @@ export const menuData: MenuData = {
       price: 900,
       desc: "Efendi Usta'nın imza lezzeti — özel baharat karışımı, özel sunum.",
       longDesc:
-        "Efendi Usta'nın imza yemeği. Özel olarak hazırlanan baharat karışımı, seçili et kalitesi ve restoran tarzı sunumla, Sancaktepe'de tadına ancak burada varabileceğiniz benzersiz bir kebap deneyimi.",
+        "Efendi Usta'nın imza yemeği. Özel olarak hazırlanan baharat karışımı, seçili et kalitesi ve özel sunumuyla restoranımızın adını taşıyan tabak.",
       image: '/images/menu/konak-kebap-spesiyali.webp',
       badge: 'Şef Önerisi',
       popular: true,
@@ -75,7 +75,7 @@ export const menuData: MenuData = {
       price: 100,
       desc: 'El açması, ince hamurlu, baharatlı kıymalı geleneksel lahmacun.',
       longDesc:
-        "El açması ince hamur, günlük taze kıyma, özel baharat karışımı ve taş fırın — Sancaktepe'de en otantik lahmacun deneyimi.",
+        "El açması ince hamur, günlük taze kıyma, özel baharat karışımı ve taş fırınla hazırlanan geleneksel lahmacun.",
       popular: true,
     },
     { slug: 'kasarli-lahmacun', name: 'Kaşarlı Lahmacun', price: 130, desc: 'Klasik lahmacun üzerine bol kaşar peyniri.' },

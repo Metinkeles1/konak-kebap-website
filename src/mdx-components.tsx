@@ -1,8 +1,17 @@
 import type { MDXComponents } from 'mdx/types';
 import Link from 'next/link';
+import { getMenuItemBySlug } from '@/lib/menu';
+
+/** Blogda güncel menü fiyatı: <Fiyat slug="adana-kebap" />. Yanlış slug derlemeyi durdurur. */
+function Fiyat({ slug }: { slug: string }) {
+  const item = getMenuItemBySlug(slug);
+  if (!item) throw new Error(`Fiyat: menüde "${slug}" bulunamadı`);
+  return <>{item.price} ₺</>;
+}
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    Fiyat,
     h1: ({ children }) => (
       <h1 className="text-4xl md:text-5xl font-display text-gold mt-12 mb-6 leading-tight">
         {children}

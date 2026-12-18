@@ -39,7 +39,7 @@ export async function GoogleReviews() {
         <SectionTitle
           kicker="Müşteri Yorumları"
           title="Ne Diyor Sancaktepelliler?"
-          description="Google ve sipariş platformlarında binlerce mutlu müşteri."
+          description="Google ve sipariş platformlarındaki müşterilerimizin yorumları."
         />
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {[{ name: 'Google', value: rating, count: total }, ...siteConfig.reviewPlatforms].map((pf) => (

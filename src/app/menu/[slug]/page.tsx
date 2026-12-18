@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `${item.name} — Sancaktepe ${item.category}`,
-    description: `${item.desc} Fiyat: ${item.price}₺. Sancaktepe Yenidoğan'da paket servis ve dine-in.`,
+    description: `${item.desc} Fiyat: ${item.price}₺. Sancaktepe'de restoranda veya paket servisle.`,
     alternates: {
       canonical: `/menu/${item.slug}`,
     },
@@ -182,8 +182,8 @@ export default async function MenuItemPage({ params }: PageProps) {
               </div>
 
               <p className="text-xs text-muted-foreground mt-6 leading-relaxed">
-                Sancaktepe&apos;de en otantik {item.name.toLowerCase()} tadı için Efendi Usta Konak
-                Kebap&apos;ı tercih edin. Paket servis ve restoran içi sipariş için bizi arayın:{' '}
+                {item.name} siparişinizi Sancaktepe&apos;deki restoranımızda veya paket servisle verebilirsiniz. Bizi
+                arayın:{' '}
                 <a href={`tel:${siteConfig.phone}`} className="text-gold hover:underline">
                   {siteConfig.phoneDisplay}
                 </a>

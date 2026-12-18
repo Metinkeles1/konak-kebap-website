@@ -146,8 +146,7 @@ export default function PaketServisPage() {
               <p className="text-base text-foreground/90 leading-relaxed">
                 Düğün, nişan, doğum günü, kurumsal yemekler ve etkinlikler için catering hizmeti
                 sunuyoruz. <strong className="text-gold">Kilo işi kebap, köfte ve kanat</strong>{' '}
-                seçeneklerimizle 10 kişiden 500 kişiye kadar her ölçekte etkinliğinizi
-                doyuruyoruz. Catering teklifimiz için bizi arayın veya WhatsApp&apos;tan ulaşın.
+                seçeneklerimizi kişi sayınıza göre birlikte planlarız. Catering teklifimiz için bizi arayın veya WhatsApp&apos;tan ulaşın.
               </p>
             </div>
           </BlurFade>
