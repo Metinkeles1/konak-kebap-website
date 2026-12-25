@@ -37,7 +37,7 @@ export const menuData: MenuData = {
     { slug: 'tavuk-sis', name: 'Tavuk Şiş', price: 400, desc: 'Marine edilmiş tavuk göğsü, şişte ızgara.' },
     { slug: 'et-sis', name: 'Et Şiş', price: 600, desc: 'Dana eti şiş kebap, günlük taze.' },
     { slug: 'kanat', name: 'Kanat', price: 400, desc: 'Baharatlı marine tavuk kanadı ızgara.' },
-    { slug: 'kanat-yaprak', name: 'Kanat Yaprak', price: 400, desc: 'Özel sos ile marine edilmiş kanat yaprak.' },
+    { slug: 'kanat-yaprak', name: 'Kanat Yaprak', price: 500, desc: 'Özel sos ile marine edilmiş kanat yaprak.' },
     { slug: 'tavuk-gogus', name: 'Tavuk Göğüs', price: 400, desc: 'Izgara tavuk göğsü, diyet dostu seçenek.' },
     { slug: 'tavuk-pirzola', name: 'Tavuk Pirzola', price: 400, desc: 'Kemikli tavuk pirzola, ızgara.' },
     { slug: 'ciger', name: 'Ciğer', price: 600, desc: 'Taze dana ciğer ızgara, soğan ve maydanozla.' },
@@ -100,7 +100,7 @@ export const menuData: MenuData = {
     { slug: 'kilo-kofte-500gr', name: 'Kilo Köfte (500 gr.)', price: 600, desc: '500 gr. el yapımı ızgara köfte.' },
     { slug: 'kilo-kanat', name: 'Kilo Kanat', price: 900, desc: '1 kg ızgara kanat, catering ve organizasyonlar için.' },
     { slug: 'kilo-kofte', name: 'Kilo Köfte', price: 1200, desc: '1 kg el yapımı ızgara köfte, toplu sipariş.' },
-    { slug: 'kilo-pirzola', name: 'Kilo Pirzola', price: 800, desc: '1 kg ızgara tavuk pirzola.' },
+    { slug: 'kilo-pirzola', name: 'Kilo Pirzola', price: 900, desc: '1 kg ızgara tavuk pirzola.' },
   ],
   'Tatlılar': [
     { slug: 'sutlac', name: 'Sütlaç', price: 120, desc: 'Geleneksel fırın sütlaç, kadife kıvamında.' },
