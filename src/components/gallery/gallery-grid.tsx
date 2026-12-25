@@ -2,48 +2,44 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { BlurFade } from '@/components/magicui/blur-fade';
-import { getAllMenuItems } from '@/lib/menu';
+import { ALL, galleryCategories, type GalleryItem } from '@/lib/gallery';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/lib/site';
 
-interface GalleryItem {
-  alt: string;
-  category: 'yemekler' | 'mekan' | 'etkinlikler';
-  src: string;
-}
-
-// Yemekler sekmesi menü ürünlerinden otomatik dolar (içecekler hariç, görseli olanlar).
-const foodGallery: GalleryItem[] = getAllMenuItems().flatMap((item) =>
-  item.image && item.category !== 'İçecekler'
-    ? [{ alt: item.name, category: 'yemekler' as const, src: item.image }]
-    : []
-);
-
-const galleryItems: GalleryItem[] = [
-  ...foodGallery,
-  // Mekan
-  { alt: 'İç Mekan', category: 'mekan', src: '/images/mekan/ic-mekan.jpg' },
-  { alt: 'Restoran Atmosferi', category: 'mekan', src: '/images/mekan/restoran-atmosferi.jpg' },
-  { alt: 'Masa Düzeni', category: 'mekan', src: '/images/mekan/masa-duzeni.jpg' },
-  { alt: 'Bar Bölümü', category: 'mekan', src: '/images/mekan/bar-bolumu.jpg' },
-  // Etkinlikler
-  { alt: 'Aile Yemekleri', category: 'etkinlikler', src: '/images/etkinlikler/aile-yemekleri.jpg' },
-  { alt: 'Catering Hizmeti', category: 'etkinlikler', src: '/images/etkinlikler/catering.jpg' },
-  { alt: 'Toplu Sipariş', category: 'etkinlikler', src: '/images/etkinlikler/toplu-siparis.jpg' },
-];
-
-export function GalleryGrid() {
+export function GalleryGrid({ items: all }: { items: GalleryItem[] }) {
   const [open, setOpen] = useState<GalleryItem | null>(null);
+  const [active, setActive] = useState(ALL);
 
-  const renderTab = (category: GalleryItem['category']) => {
-    const items = galleryItems.filter((i) => i.category === category);
-    return (
+  const filters = [
+    { slug: ALL, label: 'Tümü' },
+    ...galleryCategories.filter((c) => all.some((i) => i.category === c.slug)),
+  ];
+  const items = active === ALL ? all : all.filter((i) => i.category === active);
+
+  return (
+    <>
+      <div role="group" aria-label="Fotoğraf kategorisi" className="flex gap-2 overflow-x-auto scrollbar-none scroll-fade-x">
+        {filters.map((f) => (
+          <button
+            key={f.slug}
+            type="button"
+            aria-pressed={active === f.slug}
+            onClick={() => setActive(f.slug)}
+            className={cn(
+              'shrink-0 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors',
+              active === f.slug ? 'bg-gold text-bg' : 'text-muted-foreground hover:text-gold hover:bg-surface'
+            )}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
       <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 mt-8 [column-fill:balance]">
         {items.map((item, i) => (
-          <BlurFade key={`${category}-${i}`} delay={Math.min(i * 0.03, 0.25)} duration={0.3} inView>
+          <BlurFade key={`${active}-${i}`} delay={Math.min(i * 0.03, 0.25)} duration={0.3} inView>
             <button
               type="button"
               onClick={() => setOpen(item)}
@@ -62,39 +58,24 @@ export function GalleryGrid() {
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute bottom-0 inset-x-0 p-3 bg-linear-to-t from-bg/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
-                <p className="text-foreground text-sm font-display text-left">{item.alt}</p>
+                <p className="text-foreground text-sm font-display text-left line-clamp-2">{item.alt}</p>
               </div>
             </button>
           </BlurFade>
         ))}
       </div>
-    );
-  };
-
-  return (
-    <>
-      <Tabs defaultValue="yemekler">
-        <TabsList className="bg-surface border border-border">
-          <TabsTrigger value="yemekler">Yemekler</TabsTrigger>
-          <TabsTrigger value="mekan">Mekan</TabsTrigger>
-          <TabsTrigger value="etkinlikler">Etkinlikler</TabsTrigger>
-        </TabsList>
-        <TabsContent value="yemekler">{renderTab('yemekler')}</TabsContent>
-        <TabsContent value="mekan">{renderTab('mekan')}</TabsContent>
-        <TabsContent value="etkinlikler">{renderTab('etkinlikler')}</TabsContent>
-      </Tabs>
 
       <Dialog open={Boolean(open)} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-3xl bg-surface border-border p-2">
           <DialogTitle className="sr-only">{open?.alt}</DialogTitle>
           {open && (
-            <div className="relative aspect-video w-full rounded-md overflow-hidden">
+            <div className={cn('relative w-full rounded-md overflow-hidden', open.fromPanel ? 'h-[75vh]' : 'aspect-video')}>
               <Image
                 src={open.src}
                 alt={open.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
-                className="object-cover"
+                className={open.fromPanel ? 'object-contain' : 'object-cover'}
               />
             </div>
           )}

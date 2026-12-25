@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { SectionTitle } from '@/components/shared/section-title';
 import { GalleryGrid } from '@/components/gallery/gallery-grid';
+import { staticGallery } from '@/lib/gallery';
+import { getPanelPhotos } from '@/lib/panel-gallery';
 import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -10,7 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/galeri' },
 };
 
-export default function GaleriPage() {
+export default async function GaleriPage() {
+  const items = [...(await getPanelPhotos()), ...staticGallery];
+
   return (
     <>
       <section className="relative page-header px-4 md:px-8 bg-grain border-b border-border">
@@ -29,7 +33,7 @@ export default function GaleriPage() {
 
       <section className="section-head px-4 md:px-8">
         <div className="mx-auto max-w-6xl">
-          <GalleryGrid />
+          <GalleryGrid items={items} />
         </div>
       </section>
     </>

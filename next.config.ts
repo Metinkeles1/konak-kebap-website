@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         hostname: 'maps.googleapis.com',
       },
       {
+        // Paylaşım panelinin yüklediği galeri fotoğrafları
+        protocol: 'https',
+        hostname: '*.public.blob.vercel-storage.com',
+        pathname: '/posts/**',
+      },
+      {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },
