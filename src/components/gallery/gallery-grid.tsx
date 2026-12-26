@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { X } from 'lucide-react';
+import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { ALL, galleryCategories, type GalleryItem } from '@/lib/gallery';
 import { cn } from '@/lib/utils';
@@ -66,19 +67,28 @@ export function GalleryGrid({ items: all }: { items: GalleryItem[] }) {
       </div>
 
       <Dialog open={Boolean(open)} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-w-3xl bg-surface border-border p-2">
+        <DialogContent showCloseButton={false} className="sm:max-w-3xl bg-surface border-border p-2">
           <DialogTitle className="sr-only">{open?.alt}</DialogTitle>
+          {/* Her fotoğraf aynı çerçevede, kesilmeden açılır; boş kenarları kendi bulanık hali doldurur */}
           {open && (
-            <div className={cn('relative w-full rounded-md overflow-hidden', open.fromPanel ? 'h-[75vh]' : 'aspect-video')}>
+            <div className="relative h-[65dvh] sm:h-[80dvh] w-full rounded-md overflow-hidden">
+              <Image src={open.src} alt="" aria-hidden fill sizes="64px" className="object-cover scale-110 blur-2xl brightness-50" />
               <Image
+                key={open.src}
                 src={open.src}
                 alt={open.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
-                className={open.fromPanel ? 'object-contain' : 'object-cover'}
+                className="object-contain"
               />
             </div>
           )}
+          <DialogClose
+            aria-label="Kapat"
+            className="absolute top-4 right-4 grid size-11 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors"
+          >
+            <X className="size-5" />
+          </DialogClose>
         </DialogContent>
       </Dialog>
     </>

@@ -29,7 +29,6 @@ export async function getPanelPhotos(): Promise<GalleryItem[]> {
         caption.replace(/\s+/g, ' ').trim().slice(0, 100) ||
         (galleryCategories.find((c) => c.slug === category)?.label ?? 'Yemek fotoğrafı'),
       category,
-      fromPanel: true,
     }));
   } catch (e) {
     console.error('Panel galerisi okunamadı:', e);

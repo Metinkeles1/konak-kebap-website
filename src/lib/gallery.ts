@@ -4,8 +4,6 @@ export interface GalleryItem {
   src: string;
   alt: string;
   category: string;
-  /** Paylaşım panelinden gelen fotoğraf (oranı değişken, açıklaması uzun olabilir) */
-  fromPanel?: boolean;
 }
 
 export const ALL = 'tumu';
