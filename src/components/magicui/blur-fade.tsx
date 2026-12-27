@@ -33,10 +33,7 @@ export function BlurFade({
   const [visible, setVisible] = useState(!inView);
 
   useEffect(() => {
-    if (!inView) {
-      setVisible(true);
-      return;
-    }
+    if (!inView) return;
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(

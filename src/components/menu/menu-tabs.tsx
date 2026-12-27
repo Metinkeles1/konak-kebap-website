@@ -30,6 +30,8 @@ export function MenuTabs() {
   // URL hash'ten (#kebaplar) kategori seçimi; hydration uyumsuzluğu olmasın diye mount sonrası.
   useEffect(() => {
     const c = hashToCategory[window.location.hash.slice(1).toLowerCase()];
+    // Hash yalnızca tarayıcıda bilinir; ilk render sunucuyla aynı kalmalı
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (c && categories.includes(c)) setActive(c);
   }, []);
 

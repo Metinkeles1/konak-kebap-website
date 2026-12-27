@@ -29,7 +29,6 @@ export function AboutSummary() {
                 src="/images/mekan/ic-mekan.jpg"
                 alt={`${siteConfig.name} iç mekan`}
                 fill
-                priority
                 sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover"
               />

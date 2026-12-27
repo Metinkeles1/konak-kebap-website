@@ -47,7 +47,6 @@ export function FeaturedMenu() {
                       src={item.image}
                       alt={`${item.name} - ${siteConfig.name}`}
                       fill
-                      priority={i < 4}
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
