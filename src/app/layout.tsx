@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Toaster } from '@/components/ui/sonner';
@@ -12,20 +11,8 @@ import { CookieConsent } from '@/components/shared/cookie-consent';
 import { siteConfig } from '@/lib/site';
 import { getRestaurantSchema } from '@/lib/schema';
 import { getGoogleReviews } from '@/lib/google-reviews';
+import { fontVariables } from './fonts';
 import './globals.css';
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-body',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -85,7 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       : siteConfig.rating;
 
   return (
-    <html lang="tr" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="tr" style={fontVariables}>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         <JsonLd data={getRestaurantSchema(rating)} />
         <Navbar />
