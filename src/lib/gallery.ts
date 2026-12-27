@@ -4,6 +4,10 @@ export interface GalleryItem {
   src: string;
   alt: string;
   category: string;
+  caption?: string; // panelde yazılan metnin tamamı
+  date?: string; // ISO; yalnızca panel paylaşımlarında
+  video?: string; // MP4 adresi; src kapak karesidir
+  dish?: { slug: string; desc: string; price: number }; // menüdeki ürün
 }
 
 export const ALL = 'tumu';
@@ -19,11 +23,25 @@ export const galleryCategories = [
   { slug: 'etkinlikler', label: 'Etkinlikler' },
 ];
 
+// Menüde küçük kartta yeterli ama galeride bulanık kalan görseller (kısa kenarı 700 pikselden az).
+// Fotoğraf büyük haliyle (en az 1200 px) değiştirilince adı buradan silinir.
+const LOW_RES = [
+  'patlicanli-kebap', 'konak-kebap-spesiyali', 'sucuklu-kasarli-pide', 'suzme-mercimek-corbasi', 'tam-tavuk-ekmek',
+  'adana-i-skender', 'alti-ezmeli-kebap', 'yogurtlu-kebap', 'ali-nazik-kebabi', 'katmer', 'az-mercimek',
+  'suzme-mercimek', 'domatesli-kebap', 'karisik-kebap', 'pizza-buyuk-boy', 'ciger', 'et-sis', 'tavuk-sis',
+  'firin-durum', 'kiymali-kasarli-pide', 'kilo-kofte-500-gr', 'kilo-kofte', 'kilo-pirzola', 'tavuk-gogus', 'yumurta',
+  'kanat', 'sutlac', 'beyti', 'kofte', 'cigkofte-porsiyon',
+];
+// Başka bir ürünün fotoğrafıyla birebir aynı dosyalar
+const DUPLICATE = ['konak-kofte', 'kanat-yaprak', 'firin-beyti', 'urfa-kebap', 'urfa-durum', 'kanat-500gr'];
+const hidden = new Set([...LOW_RES, ...DUPLICATE]);
+const fileName = (src: string) => src.split('/').pop()!.replace(/\.\w+$/, '');
+
 // Yemek fotoğrafları menü ürünlerinden otomatik dolar (içecekler hariç, görseli olanlar).
 export const staticGallery: GalleryItem[] = [
   ...getAllMenuItems().flatMap((item) =>
-    item.image && item.category !== 'İçecekler'
-      ? [{ alt: item.name, category: slugs[item.category], src: item.image }]
+    item.image && item.category !== 'İçecekler' && !hidden.has(fileName(item.image))
+      ? [{ alt: item.name, category: slugs[item.category], src: item.image, dish: { slug: item.slug, desc: item.desc, price: item.price } }]
       : []
   ),
   { alt: 'İç Mekan', category: 'mekan', src: '/images/mekan/ic-mekan.jpg' },

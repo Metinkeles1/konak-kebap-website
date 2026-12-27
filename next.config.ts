@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    // 88: galeri fotoğrafları
+    qualities: [75, 88],
     remotePatterns: [
       {
         protocol: 'https',

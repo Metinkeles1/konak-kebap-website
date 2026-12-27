@@ -17,22 +17,23 @@ export default async function GaleriPage() {
 
   return (
     <>
-      <section className="relative page-header px-4 md:px-8 bg-grain border-b border-border">
+      <section className="page-header px-4 md:px-8">
         <div className="mx-auto max-w-360">
           <Breadcrumbs items={[{ name: 'Galeri', href: '/galeri' }]} />
-          <div className="mt-5 md:mt-8 text-center">
+          <div className="mt-5 md:mt-8">
             <SectionTitle
               as="h1"
+              align="left"
               kicker="Galeri"
-              title="Görsel Yolculuk"
-              description="Yemeklerimizden mekanımıza, lezzet anlarımızı keşfedin."
+              title={<>Ocaktan <span className="italic text-gold">sofraya</span></>}
+              description="Mutfağımızdan son kareler, yemeklerimiz ve mekanımız."
             />
           </div>
         </div>
       </section>
 
-      <section className="section-head px-4 md:px-8">
-        <div className="mx-auto max-w-6xl">
+      <section className="px-4 md:px-8 pb-14 md:pb-20">
+        <div className="mx-auto max-w-360">
           <GalleryGrid items={items} />
         </div>
       </section>
