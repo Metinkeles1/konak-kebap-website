@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MessageCircle, Star } from 'lucide-react';
+import { OpenStatus } from '@/components/shared/open-status';
 import { buttonVariants } from '@/components/ui/button';
 import { siteConfig } from '@/lib/site';
-import { menuItemCountRounded } from '@/lib/menu';
+import { getMenuItemBySlug, menuItemCountRounded } from '@/lib/menu';
 import { cn } from '@/lib/utils';
 
 export function Hero() {
+  const adana = getMenuItemBySlug('adana-kebap');
+
   return (
     <>
       {/* MOBILE — full-bleed background image with bottom-aligned content */}
@@ -23,13 +26,7 @@ export function Hero() {
 
         <div className="relative z-10 w-full px-4 pb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface/95 border border-border rounded-full text-xs text-muted-foreground mb-5 animate-fade-up">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#2D7D5A] opacity-75 animate-ping" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2D7D5A]" />
-            </span>
-            <span className="font-medium text-foreground">Şimdi açık</span>
-            <span>·</span>
-            <span>Her gün açık</span>
+            <OpenStatus />
           </div>
 
           {/* LCP — animasyonsuz, aninda gorunur */}
@@ -107,13 +104,7 @@ export function Hero() {
             {/* LEFT — Text & CTAs */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface border border-border rounded-full text-xs text-muted-foreground mb-6 animate-fade-up">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-[#2D7D5A] opacity-75 animate-ping" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2D7D5A]" />
-                </span>
-                <span className="font-medium text-foreground">Şimdi açık</span>
-                <span>·</span>
-                <span>Her gün açık</span>
+                <OpenStatus />
               </div>
 
               {/* LCP — animasyonsuz */}
@@ -198,7 +189,7 @@ export function Hero() {
                 <div className="absolute bottom-4 right-4 bg-foreground text-bg rounded-lg px-3 py-2 shadow-lg">
                   <p className="text-[10px] uppercase tracking-wider opacity-70">Şefin önerisi</p>
                   <p className="font-display font-semibold text-lg leading-tight">Adana Kebap</p>
-                  <p className="text-sm opacity-90">400 ₺</p>
+                  {adana && <p className="text-sm opacity-90">{adana.price} ₺</p>}
                 </div>
               </div>
 

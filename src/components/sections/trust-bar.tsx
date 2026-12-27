@@ -1,19 +1,11 @@
 import type React from 'react';
 import { Clock, MapPin, Phone, Truck, UtensilsCrossed, Users } from 'lucide-react';
+import { OpenStatus } from '@/components/shared/open-status';
 import { siteConfig } from '@/lib/site';
 import { menuItemCountRounded } from '@/lib/menu';
 
 export function TrustBar() {
   const items: { icon: React.ReactNode; label: string; href?: string; hideMobile?: boolean }[] = [
-    {
-      icon: (
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-[#2D7D5A] opacity-75 animate-ping" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2D7D5A]" />
-        </span>
-      ),
-      label: 'Şimdi açık',
-    },
     { icon: <Clock className="w-3.5 h-3.5 text-gold" />, label: 'Her gün açık' },
     { icon: <UtensilsCrossed className="w-3.5 h-3.5 text-gold" />, label: `${menuItemCountRounded}+ çeşit menü` },
     { icon: <MapPin className="w-3.5 h-3.5 text-gold" />, label: 'Sancaktepe · Safa Mah.', hideMobile: true },
@@ -31,6 +23,10 @@ export function TrustBar() {
     <section className="bg-foreground text-bg py-3 border-y border-border border-b-foreground">
       <div className="mx-auto max-w-360 px-4 md:px-8">
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+          <div className="inline-flex items-center gap-6">
+            <OpenStatus onDark />
+            <span className="text-bg/30 hidden md:inline">·</span>
+          </div>
           {items.map((item, i) => {
             const content = (
               <span className="inline-flex items-center gap-2">
