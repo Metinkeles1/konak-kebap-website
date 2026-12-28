@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { galleryCategories, type GalleryItem } from '@/lib/gallery';
 
 export const GALLERY_TAG = 'gallery';
-const PANEL = process.env.GALLERY_PANEL_URL || 'https://konak-kebap-publisher.vercel.app';
+const PANEL = process.env.GALLERY_PANEL_URL || 'https://paylasim.konakkebap.com';
 
 const schema = z.object({
   items: z.array(
