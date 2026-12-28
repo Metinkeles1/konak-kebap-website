@@ -5,7 +5,7 @@ import { GALLERY_TAG } from '@/lib/panel-gallery';
 
 const digest = (s: string) => createHash('sha256').update(s).digest();
 
-// Paylaşım paneli yeni fotoğraf yayınlayınca çağırır; galeri 5 dakika beklemeden yenilenir.
+// Paylaşım paneli yeni fotoğraf yayınlayınca çağırır; galeri günlük okumayı beklemeden yenilenir.
 export async function POST(req: Request) {
   const secret = process.env.GALLERY_REVALIDATE_SECRET;
   const given = req.headers.get('x-revalidate-secret') ?? '';

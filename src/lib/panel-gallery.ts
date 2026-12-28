@@ -1,6 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { galleryCategories, type GalleryItem } from '@/lib/gallery';
+import { getMenuItemBySlug } from '@/lib/menu';
 
 export const GALLERY_TAG = 'gallery';
 const PANEL = process.env.GALLERY_PANEL_URL || 'https://paylasim.konakkebap.com';
@@ -13,6 +14,7 @@ const schema = z.object({
       category: z.string(),
       caption: z.string(),
       image: blobUrl,
+      products: z.array(z.string()).catch([]), // fotoğraftaki ürünlerin menüdeki kodları
       createdAt: z.iso.datetime().optional().catch(undefined),
       // Panel videoyu henüz göndermiyor; gönderdiğinde site kendiliğinden oynatır
       video: z.object({ url: blobUrl }).optional().catch(undefined),
@@ -20,15 +22,28 @@ const schema = z.object({
   ),
 });
 
+// Tek ürün: adı, fiyatı ve menü bağlantısı görünür. Birden fazlaysa yalnızca adları (tek fiyat yanıltır).
+function withProducts(caption: string, products: string[]): Partial<GalleryItem> {
+  const dishes = products.flatMap((slug) => getMenuItemBySlug(slug) ?? []);
+  if (!dishes.length) return {};
+  const [dish] = dishes;
+  if (dishes.length === 1) {
+    return { alt: dish.name, caption: undefined, dish: { slug: dish.slug, desc: caption || dish.desc, price: dish.price } };
+  }
+  const names = dishes.map((d) => d.name).join(', ');
+  return { alt: names, caption: caption ? `${names} — ${caption}` : names };
+}
+
 // Paylaşım panelinden "Web sitesi" seçilerek yayınlanan fotoğraflar (yeniden eskiye).
 export async function getPanelPhotos(): Promise<GalleryItem[]> {
   try {
     const res = await fetch(`${PANEL}/api/public/gallery`, {
-      next: { revalidate: 300, tags: [GALLERY_TAG] },
+      // Panel her değişiklikte /api/galeri-yenile ile haber verir; günlük okuma yalnızca haber ulaşmazsa diye
+      next: { revalidate: 86400, tags: [GALLERY_TAG] },
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) throw new Error(`Panel yanıtı: ${res.status}`);
-    return schema.parse(await res.json()).items.map(({ category, caption, image, createdAt, video }) => ({
+    return schema.parse(await res.json()).items.map(({ category, caption, image, products, createdAt, video }) => ({
       src: image,
       alt:
         caption.replace(/\s+/g, ' ').trim().slice(0, 100) ||
@@ -37,6 +52,7 @@ export async function getPanelPhotos(): Promise<GalleryItem[]> {
       caption: caption.trim() || undefined,
       date: createdAt,
       video: video?.url,
+      ...withProducts(caption.trim(), products),
     }));
   } catch (e) {
     console.error('Panel galerisi okunamadı:', e);
