@@ -9,7 +9,8 @@ import { JsonLd } from '@/components/shared/json-ld';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { siteConfig } from '@/lib/site';
-import { getAllMenuItems, getCategorySlugMap, getMenuItemBySlug, isMenuItemIndexable, visibleMenuData } from '@/lib/menu';
+import { getAllMenuItems, getCategorySlugMap, getMenuItemBySlug, isMenuItemIndexable, visibleMenuData, withPhoto } from '@/lib/menu';
+import { getMenuPhotos } from '@/lib/panel-gallery';
 import { getMenuItemSchema, getBreadcrumbSchema } from '@/lib/schema';
 import { cn } from '@/lib/utils';
 import type { CategoryName } from '@/types/menu';
@@ -24,8 +25,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const item = getMenuItemBySlug(slug);
-  if (!item) return {};
+  const found = getMenuItemBySlug(slug);
+  if (!found) return {};
+  const item = withPhoto(found, await getMenuPhotos());
 
   const ogImage = item.image ?? siteConfig.ogImage;
 
@@ -52,8 +54,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function MenuItemPage({ params }: PageProps) {
   const { slug } = await params;
-  const item = getMenuItemBySlug(slug);
-  if (!item) notFound();
+  const found = getMenuItemBySlug(slug);
+  if (!found) notFound();
+  const item = withPhoto(found, await getMenuPhotos());
 
   // Related: same category, exclude self, take 3
   const related = (visibleMenuData[item.category as CategoryName] || [])

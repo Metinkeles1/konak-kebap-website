@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Flame } from 'lucide-react';
-import { visibleMenuData } from '@/lib/menu';
+import { visibleMenuData, withPhoto, type MenuPhotos } from '@/lib/menu';
 import type { CategoryName } from '@/types/menu';
 import { DishPlaceholder } from '@/components/shared/dish-placeholder';
 import { BlurFade } from '@/components/magicui/blur-fade';
@@ -24,7 +24,7 @@ const hashToCategory: Record<string, CategoryName> = {
   icecekler: 'İçecekler',
 };
 
-export function MenuTabs() {
+export function MenuTabs({ photos }: { photos: MenuPhotos }) {
   const [active, setActive] = useState<CategoryName>(categories[0]);
 
   // URL hash'ten (#kebaplar) kategori seçimi; hydration uyumsuzluğu olmasın diye mount sonrası.
@@ -62,7 +62,7 @@ export function MenuTabs() {
         <div key={cat} hidden={cat !== active} className={cat === active ? 'animate-fade-in' : undefined}>
           <h2 className="font-display text-3xl md:text-4xl text-gold mb-8">{cat}</h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {(visibleMenuData[cat] ?? []).map((item, i) => (
+            {(visibleMenuData[cat] ?? []).map((i) => withPhoto(i, photos)).map((item, i) => (
               <BlurFade key={item.slug} delay={0.04 * (i % 4)} inView className="h-full">
               <Link
                 href={`/menu/${item.slug}`}

@@ -167,6 +167,11 @@ export function getMenuItemBySlug(slug: string) {
   return getAllMenuItems().find((item) => item.slug === slug);
 }
 
+// Ürün kodu → panelden seçilen fotoğraf
+export type MenuPhotos = Record<string, string>;
+export const withPhoto = <T extends MenuItem>(item: T, photos: MenuPhotos): T =>
+  photos[item.slug] ? { ...item, image: photos[item.slug] } : item;
+
 export function getCategorySlugMap(): Record<string, string> {
   const map: Record<string, string> = {
     'Çorba & Salata': 'corbalar',

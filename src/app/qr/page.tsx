@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Flame, Phone, MessageCircle, Clock, MapPin } from 'lucide-react';
-import { visibleMenuData, getCategorySlugMap } from '@/lib/menu';
+import { visibleMenuData, getCategorySlugMap, withPhoto } from '@/lib/menu';
+import { getMenuPhotos } from '@/lib/panel-gallery';
 import { siteConfig } from '@/lib/site';
 import type { CategoryName, MenuItem } from '@/types/menu';
 import { cn } from '@/lib/utils';
@@ -69,7 +70,8 @@ function ItemRow({ item }: { item: MenuItem }) {
   );
 }
 
-export default function QrMenuPage() {
+export default async function QrMenuPage() {
+  const photos = await getMenuPhotos();
   return (
     <div className="bg-background">
       {/* Başlık bandı */}
@@ -155,7 +157,7 @@ export default function QrMenuPage() {
                 )}
               >
                 {items.map((item) => (
-                  <ItemRow key={item.slug} item={item} />
+                  <ItemRow key={item.slug} item={withPhoto(item, photos)} />
                 ))}
               </ul>
             </section>

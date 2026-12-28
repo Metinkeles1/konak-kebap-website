@@ -5,14 +5,17 @@ import { BlurFade } from '@/components/magicui/blur-fade';
 import { DishPlaceholder } from '@/components/shared/dish-placeholder';
 import { SectionTitle } from '@/components/shared/section-title';
 import { buttonVariants } from '@/components/ui/button';
-import { featuredItems, getMenuItemBySlug, menuItemCountRounded } from '@/lib/menu';
+import { featuredItems, getMenuItemBySlug, menuItemCountRounded, withPhoto } from '@/lib/menu';
+import { getMenuPhotos } from '@/lib/panel-gallery';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/lib/site';
 
-export function FeaturedMenu() {
+export async function FeaturedMenu() {
+  const photos = await getMenuPhotos();
   const items = featuredItems
     .map((slug) => getMenuItemBySlug(slug))
-    .filter((item): item is NonNullable<ReturnType<typeof getMenuItemBySlug>> => Boolean(item));
+    .filter((item): item is NonNullable<ReturnType<typeof getMenuItemBySlug>> => Boolean(item))
+    .map((item) => withPhoto(item, photos));
 
   return (
     <section className="relative section px-4 md:px-8">

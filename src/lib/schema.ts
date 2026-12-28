@@ -1,6 +1,8 @@
 import { siteConfig } from './site';
-import { visibleMenuData } from './menu';
+import { visibleMenuData, withPhoto, type MenuPhotos } from './menu';
 import type { MenuItem } from '@/types/menu';
+
+const absolute = (src: string) => (src.startsWith('http') ? src : `${siteConfig.url}${src}`);
 
 export function getRestaurantSchema(rating?: { value: number; count: number }) {
   const schema: Record<string, unknown> = {
@@ -74,7 +76,7 @@ export function getRestaurantSchema(rating?: { value: number; count: number }) {
   return schema;
 }
 
-export function getFullMenuSchema() {
+export function getFullMenuSchema(photos: MenuPhotos) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Menu',
@@ -84,11 +86,11 @@ export function getFullMenuSchema() {
     hasMenuSection: Object.entries(visibleMenuData).map(([category, items]) => ({
       '@type': 'MenuSection',
       name: category,
-      hasMenuItem: items.map((item) => ({
+      hasMenuItem: items.map((i) => withPhoto(i, photos)).map((item) => ({
         '@type': 'MenuItem',
         name: item.name,
         description: item.longDesc || item.desc,
-        ...(item.image ? { image: `${siteConfig.url}${item.image}` } : {}),
+        ...(item.image ? { image: absolute(item.image) } : {}),
         offers: {
           '@type': 'Offer',
           price: item.price,
@@ -106,7 +108,7 @@ export function getMenuItemSchema(item: MenuItem, category: string) {
     '@type': 'MenuItem',
     name: item.name,
     description: item.longDesc || item.desc,
-    image: item.image ? `${siteConfig.url}${item.image}` : `${siteConfig.url}${siteConfig.ogImage}`,
+    image: absolute(item.image ?? siteConfig.ogImage),
     offers: {
       '@type': 'Offer',
       price: item.price,

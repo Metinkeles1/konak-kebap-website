@@ -5,6 +5,7 @@ import { OrderPlatforms } from '@/components/sections/order-platforms';
 import { SectionTitle } from '@/components/shared/section-title';
 import { JsonLd } from '@/components/shared/json-ld';
 import { getFullMenuSchema } from '@/lib/schema';
+import { getMenuPhotos } from '@/lib/panel-gallery';
 import { getMenuItemBySlug, menuItemCountRounded } from '@/lib/menu';
 
 const price = (slug: string) => `${getMenuItemBySlug(slug)?.price} ₺`;
@@ -18,10 +19,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function MenuPage() {
+export default async function MenuPage() {
+  const photos = await getMenuPhotos();
   return (
     <>
-      <JsonLd data={getFullMenuSchema()} />
+      <JsonLd data={getFullMenuSchema(photos)} />
       {/* Small hero */}
       <section className="relative page-header px-4 md:px-8 bg-grain border-b border-border">
         <div className="mx-auto max-w-360">
@@ -39,7 +41,7 @@ export default function MenuPage() {
 
       <section className="section-head px-4 md:px-8">
         <div className="mx-auto max-w-6xl">
-          <MenuTabs />
+          <MenuTabs photos={photos} />
         </div>
       </section>
 
