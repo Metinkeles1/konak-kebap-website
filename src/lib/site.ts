@@ -53,13 +53,13 @@ export const siteConfig = {
   hours: {
     display: 'Her gün açık',
     schedule: [
-      { day: 'Pazartesi', dow: 'Monday', open: '10:00', close: '02:00' },
-      { day: 'Salı', dow: 'Tuesday', open: '10:00', close: '01:00' },
-      { day: 'Çarşamba', dow: 'Wednesday', open: '10:00', close: '01:00' },
-      { day: 'Perşembe', dow: 'Thursday', open: '10:00', close: '01:00' },
-      { day: 'Cuma', dow: 'Friday', open: '10:00', close: '01:00' },
-      { day: 'Cumartesi', dow: 'Saturday', open: '10:00', close: '01:00' },
-      { day: 'Pazar', dow: 'Sunday', open: '11:00', close: '02:00' },
+      { day: 'Pazartesi', dow: 'Monday', open: '10:00', close: '00:00' },
+      { day: 'Salı', dow: 'Tuesday', open: '10:00', close: '00:00' },
+      { day: 'Çarşamba', dow: 'Wednesday', open: '10:00', close: '00:00' },
+      { day: 'Perşembe', dow: 'Thursday', open: '10:00', close: '00:00' },
+      { day: 'Cuma', dow: 'Friday', open: '10:00', close: '00:00' },
+      { day: 'Cumartesi', dow: 'Saturday', open: '10:00', close: '00:00' },
+      { day: 'Pazar', dow: 'Sunday', open: '10:00', close: '00:00' },
     ],
   },
   social: {

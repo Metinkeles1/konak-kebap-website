@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: 'Çalışma saatleriniz nedir?',
-    a: "Her gün açığız. Salı–Cumartesi 10:00–01:00, Pazartesi 10:00–02:00, Pazar 11:00–02:00 saatleri arasında hizmet veriyoruz.",
+    a: "Haftanın her günü 10:00–00:00 (gece 12) saatleri arasında hizmet veriyoruz.",
   },
   {
     q: 'Catering ve toplu sipariş kabul ediyor musunuz?',

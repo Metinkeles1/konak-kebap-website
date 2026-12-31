@@ -22,7 +22,7 @@ const snapshot = () => {
 };
 const serverSnapshot = () => '';
 
-// "Şimdi açık · Kapanış 01:00". Sayfa önbellekten geldiği için durum ziyaretçinin tarayıcısında
+// "Şimdi açık · Kapanış 00:00". Sayfa önbellekten geldiği için durum ziyaretçinin tarayıcısında
 // hesaplanır; o ana kadar (ve JavaScript'siz) yalnızca her zaman doğru olan "Her gün açık" yazar.
 export function OpenStatus({ onDark = false }: { onDark?: boolean }) {
   const [state, time] = useSyncExternalStore(subscribe, snapshot, serverSnapshot).split('|');

@@ -26,8 +26,8 @@ const reservationSchema = z.object({
 type ReservationFormData = z.infer<typeof reservationSchema>;
 
 const timeSlots: string[] = [];
-for (let h = 10; h <= 24; h++) {
-  const hh = (h % 24).toString().padStart(2, '0');
+for (let h = 10; h < 24; h++) {
+  const hh = h.toString().padStart(2, '0');
   timeSlots.push(`${hh}:00`);
   timeSlots.push(`${hh}:30`);
 }
